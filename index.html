@@ -3627,6 +3627,12 @@
         document.getElementById('accCardFields').classList.toggle('hidden', !isCredit);
         document.getElementById('accBalanceGroup').classList.toggle('hidden', isCredit);
         document.getElementById('accBalanceHint').classList.toggle('hidden', isCredit);
+
+        const nameLabel = document.querySelector('label[for="accName"]');
+        const nameInput = document.getElementById('accName');
+        if (nameLabel) nameLabel.textContent = isCredit ? '카드사 / 카드명' : '계좌 / 카드명';
+        if (nameInput) nameInput.placeholder = isCredit ? '예: 삼성카드 taptap, 현대카드 M' : '예: 주거래 체크카드, 비상금 통장';
+
         if (isCredit) {
           updateAccCardHint();
         }
