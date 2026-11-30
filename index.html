@@ -930,6 +930,23 @@
       flex-wrap: wrap;
       justify-content: flex-end;
       flex: 0 0 auto;
+      margin-left: auto;
+    }
+
+    /* 자산·채무 카드 헤더: 좁은 화면에서 제목과 버튼이 겹치지 않도록 */
+    #view-assets .card-header {
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+
+    #view-assets .card-header > div:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    #view-assets .card-title {
+      word-break: keep-all;
+      line-height: 1.3;
     }
 
     .section-action-btn.order-toggle.active {
@@ -981,7 +998,7 @@
     }
 
     .order-move-btn {
-      width: 34px;
+      width: 32px;
       height: 28px;
       padding: 0;
       border-radius: 9px;
