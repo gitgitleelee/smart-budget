@@ -776,6 +776,136 @@
     .status-surplus { color: #34D399; }
     .status-deficit { color: #FCA5A5; }
 
+    .compare-sub {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.66);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* 신용카드 한도 카드 */
+    .credit-card-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+      background: linear-gradient(160deg, #F6F9FF 0%, #FFFFFF 55%);
+    }
+
+    .credit-card-item:last-child { margin-bottom: 0; }
+
+    .credit-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .credit-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .credit-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .credit-limit-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 5px;
+    }
+
+    .credit-limit-label { font-size: 11px; color: var(--text-muted); }
+    .credit-limit-val { font-size: 12.5px; font-weight: 800; color: var(--text-main); }
+
+    .credit-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--transfer-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .credit-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .credit-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-app);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .credit-metric-label { font-size: 10.5px; color: var(--text-muted); }
+    .credit-metric-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .credit-memo {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* 전체 빚 요약 */
+    .debt-summary {
+      background: var(--bg-app);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .debt-summary-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 4px 0;
+      color: var(--text-sub);
+    }
+
+    .debt-summary-row em {
+      font-style: normal;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .debt-summary-row .num {
+      font-weight: 800;
+      color: var(--text-main);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .debt-summary-row.total {
+      border-top: 1px dashed var(--border);
+      margin-top: 4px;
+      padding-top: 8px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .debt-summary-row.total .num {
+      color: var(--expense);
+      font-size: 15.5px;
+    }
+
     .section-action-btn {
       padding: 5px 10px;
       border-radius: 8px;
@@ -867,6 +997,54 @@
       font-size: 11.5px;
       color: var(--text-sub);
       margin-bottom: 10px;
+    }
+
+    .debt-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+
+    .debt-tags .badge {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 7px;
+    }
+
+    .debt-sort-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      margin-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .debt-sort-bar::-webkit-scrollbar { display: none; }
+
+    .debt-sort-chip {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .debt-sort-chip:hover { background: var(--bg-app); }
+
+    .debt-sort-chip.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
     }
 
     .debt-actions {
@@ -1250,6 +1428,13 @@
       border-color: var(--navy);
     }
 
+    .form-hint {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-top: -1px;
+    }
+
     .amount-input-wrap {
       position: relative;
       display: flex;
@@ -1564,6 +1749,7 @@
             <div class="compare-box">
               <div class="compare-label">이번 달 상환 예정 총액</div>
               <div class="compare-val num" id="assetMonthlyDue">0원</div>
+              <div class="compare-sub" id="assetMonthlyDueBreakdown">대출 0원 + 카드 0원</div>
             </div>
             <div class="compare-box">
               <div class="compare-label">현재 보유 가용 현금</div>
@@ -1596,10 +1782,25 @@
           <div class="card-header">
             <div>
               <div class="card-title">📉 대출 · 채무 목록</div>
-              <div class="card-sub">남은 총 원금 <strong class="num text-expense" id="totalDebtPrincipal">0원</strong></div>
+              <div class="card-sub">대출 잔액 합계 <strong class="num text-expense" id="totalDebtPrincipal">0원</strong></div>
             </div>
             <button type="button" class="section-action-btn" id="addDebtBtn">+ 채무 등록</button>
           </div>
+          <div class="debt-summary">
+            <div class="debt-summary-row">
+              <span>🏦 대출·채무 잔액</span>
+              <span class="num" id="summaryLoanPrincipal">0원</span>
+            </div>
+            <div class="debt-summary-row">
+              <span>💳 카드 결제 예정 <em>(이번 달 <b id="summaryCardThis">0원</b> + 다음 달 <b id="summaryCardNext">0원</b>)</em></span>
+              <span class="num" id="summaryCardTotal">0원</span>
+            </div>
+            <div class="debt-summary-row total">
+              <span>전체 총 부채 (대출 + 카드)</span>
+              <span class="num" id="summaryTotalDebt">0원</span>
+            </div>
+          </div>
+          <div class="debt-sort-bar" id="debtSortBar"></div>
           <div id="debtListContainer"></div>
         </div>
       </section>
@@ -1839,16 +2040,53 @@
             <label class="form-label" for="accType">유형</label>
             <select id="accType" class="form-select">
               <option value="체크카드">체크카드</option>
+              <option value="신용카드">신용카드</option>
               <option value="입출금계좌">입출금계좌</option>
               <option value="비상금계좌">비상금계좌</option>
               <option value="현금">현금</option>
               <option value="기타">기타</option>
             </select>
           </div>
-          <div class="form-group">
+          <div class="form-group" id="accBalanceGroup">
             <label class="form-label" for="accBalance">현재 잔액 (원)</label>
-            <input type="text" inputmode="numeric" id="accBalance" class="form-input num" placeholder="0" required />
+            <input type="text" inputmode="numeric" id="accBalance" class="form-input num" placeholder="0" />
           </div>
+        </div>
+        <div class="form-hint" id="accBalanceHint" style="margin-top:-4px;">0원 또는 비워두면 0원으로 저장됩니다.</div>
+
+        <!-- 신용카드 전용 입력 (유형이 신용카드일 때만 표시) -->
+        <div class="hidden" id="accCardFields" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="accCreditLimit">총 한도 (원)</label>
+              <input type="text" inputmode="numeric" id="accCreditLimit" class="form-input num" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="accPaymentDay">매월 결제일 (1~31)</label>
+              <input type="number" min="1" max="31" id="accPaymentDay" class="form-input num" placeholder="예: 14" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="accDueThisMonth">이번 달 결제 예정액 (원)</label>
+              <input type="text" inputmode="numeric" id="accDueThisMonth" class="form-input num" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="accDueNextMonth">다음 달 결제 예정액 (원)</label>
+              <input type="text" inputmode="numeric" id="accDueNextMonth" class="form-input num" placeholder="0" />
+            </div>
+          </div>
+          <div class="form-hint" id="accCardHint">한도·결제 예정액 모두 0원 저장 가능 · 남은 한도 = 총 한도 - (이번 달 + 다음 달) 결제 예정액</div>
+          <button type="button" class="setting-row-btn hidden" id="accCardSumBtn" style="padding:9px 11px;">
+            <div class="setting-row-left" style="gap:8px;">
+              <div class="setting-icon" style="background:var(--income-soft); font-size:14px;">∑</div>
+              <div>
+                <div class="setting-title" style="font-size:12.5px;" id="accCardSumLabel">이번 달 결제 예정액을 이번 달 지출로 채우기</div>
+                <div class="setting-desc" style="font-size:10.5px;">이 카드로 쓴 이번 달 지출 합계로 입력값을 바꿉니다</div>
+              </div>
+            </div>
+            <span class="text-muted">›</span>
+          </button>
         </div>
         <div class="form-group">
           <label class="form-label" for="accMemo">메모</label>
@@ -1900,23 +2138,35 @@
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label" for="debtPrincipal">남은 원금 (원)</label>
-            <input type="text" inputmode="numeric" id="debtPrincipal" class="form-input num" placeholder="0" required />
+            <input type="text" inputmode="numeric" id="debtPrincipal" class="form-input num" placeholder="0" />
           </div>
           <div class="form-group">
             <label class="form-label" for="debtMonthly">월 납입액 (원금+이자)</label>
-            <input type="text" inputmode="numeric" id="debtMonthly" class="form-input num" placeholder="0" required />
+            <input type="text" inputmode="numeric" id="debtMonthly" class="form-input num" placeholder="0" />
           </div>
         </div>
+        <div class="form-hint" style="margin-top:-4px;">0원 또는 비워두면 0원으로 저장됩니다. (전액 상환한 채무는 0원으로 두세요)</div>
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label" for="debtDueDay">매월 납부일 (1~31)</label>
             <input type="number" min="1" max="31" id="debtDueDay" class="form-input num" placeholder="25" required />
           </div>
           <div class="form-group">
-            <label class="form-label" for="debtRateMemo">금리 / 메모</label>
-            <input type="text" id="debtRateMemo" class="form-input" placeholder="예: 연 5.8%, 원리금균등" />
+            <label class="form-label" for="debtRate">연 금리 (%)</label>
+            <input type="number" step="0.01" min="0" inputmode="decimal" id="debtRate" class="form-input num" placeholder="예: 5.8" />
           </div>
         </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="debtGrace">거치기간</label>
+            <input type="text" id="debtGrace" class="form-input" placeholder="예: 6" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="debtMemo">메모</label>
+            <input type="text" id="debtMemo" class="form-input" placeholder="예: 원리금균등" />
+          </div>
+        </div>
+        <div class="form-hint" id="debtFieldHint">숫자만 넣으면 <strong>연 5.8%</strong> · <strong>거치 6개월</strong>처럼 자동 표시됩니다. 거치기간은 <strong>2027-06</strong> 같은 날짜 형식도 됩니다.</div>
         <div class="modal-footer">
           <button type="button" class="btn-danger hidden" id="debtDeleteBtn">삭제</button>
           <button type="submit" class="btn-primary">저장하기</button>
@@ -2082,6 +2332,149 @@
         const cleaned = String(str || '').replace(/[^0-9-]/g, '');
         return parseInt(cleaned, 10) || 0;
       }
+
+      // 금리 표시 유틸리티 (숫자만 저장하고 '%'는 화면에서 붙임)
+      function formatRate(rate) {
+        const n = Number(rate);
+        if (!isFinite(n)) return '';
+        const rounded = Math.round(n * 100) / 100;
+        return rounded.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+      }
+
+      function getDebtRate(debt) {
+        if (!debt) return null;
+        if (typeof debt.rate === 'number' && isFinite(debt.rate) && debt.rate >= 0) return debt.rate;
+        return null;
+      }
+
+      // 거치기간 표시 문자열 (숫자 → '거치 N개월', 2027-06 → '거치 ~2027.06')
+      function formatGracePeriod(raw) {
+        const s = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+        if (!s) return '';
+        if (/^0+$/.test(s) || /^(없음|없슴|no|none)$/i.test(s)) return '';
+        if (/^\d+$/.test(s)) return `거치 ${Number(s)}개월`;
+        const ym = s.match(/^(\d{4})\s*[-./년]\s*(\d{1,2})\s*월?$/);
+        if (ym) return `거치 ~${ym[1]}.${String(Number(ym[2])).padStart(2, '0')}`;
+        if (/^\d{6}$/.test(s)) return `거치 ~${s.slice(0, 4)}.${s.slice(4)}`;
+        return `거치 ${s}`;
+      }
+
+      // 기존 '금리 / 메모' 통합 문자열을 숫자 금리와 메모로 분리 (구버전 데이터 호환)
+      function parseLegacyRateMemo(text) {
+        const src = String(text == null ? '' : text).trim();
+        if (!src) return { rate: null, memo: '' };
+        const matched = src.match(/\d+(?:\.\d+)?\s*%/) || src.match(/(?:연\s*)?(\d+(?:\.\d+)?)\s*(?:%|퍼센트)/) || src.match(/연\s*(\d+(?:\.\d+)?)/);
+        if (!matched) return { rate: null, memo: src };
+        const num = parseFloat(matched[0].replace(/[^0-9.]/g, ''));
+        let rest = src.replace(matched[0], '');
+        rest = rest.replace(/^\s*연(?:\s*이자율)?\s*/, '');
+        rest = rest.replace(/^[\s·,\-\/|\(\)]+/, '').replace(/[\s·,\-\/|\(\)]+$/, '').trim();
+        return { rate: isFinite(num) ? num : null, memo: rest };
+      }
+
+      // 채무 데이터 정규화 (0원 허용 + 금리/거치기간 필드 보장)
+      function normalizeDebt(debt) {
+        const d = Object.assign({}, debt || {});
+        d.remainingPrincipal = Math.max(0, Number(d.remainingPrincipal) || 0);
+        d.monthlyPayment = Math.max(0, Number(d.monthlyPayment) || 0);
+        d.dueDay = Math.max(1, Math.min(31, Number(d.dueDay) || 1));
+        if (!Array.isArray(d.paidMonths)) d.paidMonths = [];
+        if (!d.status) d.status = '정상';
+        const hasRate = d.rate !== undefined && d.rate !== null && d.rate !== '';
+        if (!hasRate) {
+          // 구버전 데이터: '금리 / 메모' 통합 문자열에서 금리를 끌어냄
+          const parsed = parseLegacyRateMemo(d.rateMemo);
+          d.rate = parsed.rate;
+          d.rateMemo = parsed.memo;
+        } else {
+          const numRate = Number(d.rate);
+          d.rate = isFinite(numRate) ? Math.max(0, numRate) : null;
+        }
+        if (typeof d.rateMemo !== 'string') d.rateMemo = '';
+        if (typeof d.gracePeriod !== 'string') d.gracePeriod = d.gracePeriod == null ? '' : String(d.gracePeriod);
+        return d;
+      }
+
+      function normalizeState(target) {
+        if (!target || typeof target !== 'object') return target;
+        if (Array.isArray(target.debts)) target.debts = target.debts.map(normalizeDebt);
+        if (Array.isArray(target.accounts)) target.accounts = target.accounts.map(normalizeAccount);
+        return target;
+      }
+
+      /* ------------------------------------------------------------------------
+         신용카드(한도·결제일·결제 예정액) 헬퍼
+         ------------------------------------------------------------------------ */
+      function isCreditCard(acc) {
+        return !!acc && acc.type === '신용카드';
+      }
+
+      function toMoneyOrNull(value) {
+        if (value === null || value === undefined || value === '') return null;
+        const n = Number(String(value).replace(/[^0-9.-]/g, ''));
+        return isFinite(n) ? Math.max(0, n) : null;
+      }
+
+      function toDayOrNull(value) {
+        if (value === null || value === undefined || value === '') return null;
+        const n = Number(value);
+        if (!isFinite(n) || n <= 0) return null;
+        return Math.max(1, Math.min(31, Math.round(n)));
+      }
+
+      function normalizeAccount(acc) {
+        const a = Object.assign({}, acc || {});
+        a.balance = Number(a.balance) || 0;
+        if (isCreditCard(a) || a.creditLimit !== undefined || a.dueThisMonth !== undefined) {
+          a.creditLimit = toMoneyOrNull(a.creditLimit);
+          a.paymentDay = toDayOrNull(a.paymentDay);
+          a.dueThisMonth = Math.max(0, Number(a.dueThisMonth) || 0);
+          a.dueNextMonth = Math.max(0, Number(a.dueNextMonth) || 0);
+        }
+        return a;
+      }
+
+      function getCardLimit(acc) {
+        return toMoneyOrNull(acc && acc.creditLimit);
+      }
+
+      function getCardDueThis(acc) {
+        return Math.max(0, Number(acc && acc.dueThisMonth) || 0);
+      }
+
+      function getCardDueNext(acc) {
+        return Math.max(0, Number(acc && acc.dueNextMonth) || 0);
+      }
+
+      // 신용카드 결제일 D-Day
+      function getCardDdayInfo(acc) {
+        const day = toDayOrNull(acc && acc.paymentDay);
+        if (!day) {
+          return { text: '결제일 미설정', badgeClass: 'badge-slate', diffDays: 999 };
+        }
+        const y = todayObj.getFullYear();
+        const m = todayObj.getMonth();
+        const lastDayThisMonth = new Date(y, m + 1, 0).getDate();
+        let target = new Date(y, m, Math.min(day, lastDayThisMonth));
+        if (target < todayObj) {
+          const lastDayNextMonth = new Date(y, m + 2, 0).getDate();
+          target = new Date(y, m + 1, Math.min(day, lastDayNextMonth));
+        }
+        const diffDays = Math.round((target - todayObj) / (1000 * 60 * 60 * 24));
+        if (diffDays === 0) return { text: '결제일 TODAY', badgeClass: 'badge-red', diffDays: 0 };
+        if (diffDays <= 3) return { text: `결제 D-${diffDays}`, badgeClass: 'badge-red', diffDays };
+        if (diffDays <= 7) return { text: `결제 D-${diffDays}`, badgeClass: 'badge-amber', diffDays };
+        return { text: `결제 D-${diffDays}`, badgeClass: 'badge-blue', diffDays };
+      }
+
+      // 이번 달 해당 카드로 쓴 지출 합계 (카드 결제 예정액 수동 채우기용)
+      function getCardMonthSpend(accId) {
+        if (!accId) return 0;
+        const prefix = toMonthStr(todayObj.getFullYear(), todayObj.getMonth());
+        return state.transactions
+          .filter(tx => tx && tx.type === 'expense' && tx.accountId === accId && tx.date && tx.date.startsWith(prefix))
+          .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+      }
       function formatCompactCalendar(n) {
         const abs = Math.abs(Math.round(n));
         if (abs >= 1000000) return (abs / 10000).toFixed(0) + '만';
@@ -2117,7 +2510,18 @@
         const accounts = [
           { id: 'acc_main', name: '주거래 체크카드', type: '체크카드', balance: 850000, memo: '생활비·고정지출용' },
           { id: 'acc_emg', name: '비상금 계좌', type: '비상금계좌', balance: 420000, memo: '부수입 적립 파킹통장' },
-          { id: 'acc_cash', name: '현금', type: '현금', balance: 65000, memo: '지갑 현금' }
+          { id: 'acc_cash', name: '현금', type: '현금', balance: 65000, memo: '지갑 현금' },
+          {
+            id: 'acc_credit',
+            name: '삼성카드 taptap',
+            type: '신용카드',
+            balance: 0,
+            memo: '구독·통신비 자동결제',
+            creditLimit: 3000000,
+            paymentDay: 14,
+            dueThisMonth: 420000,
+            dueNextMonth: 310000
+          }
         ];
 
         const debts = [
@@ -2128,7 +2532,9 @@
             remainingPrincipal: 6400000,
             monthlyPayment: 380000,
             dueDay: due3Date.getDate(),
-            rateMemo: '연 6.2% · 원리금균등',
+            rate: 6.2,
+            rateMemo: '원리금균등',
+            gracePeriod: '',
             status: '정상',
             paidMonths: []
           },
@@ -2139,7 +2545,9 @@
             remainingPrincipal: 3200000,
             monthlyPayment: 210000,
             dueDay: due10Date.getDate(),
-            rateMemo: '연 4.9% · 거치종료',
+            rate: 4.9,
+            rateMemo: '원리금균등',
+            gracePeriod: '6',
             status: '정상',
             paidMonths: []
           }
@@ -2232,6 +2640,17 @@
       let activeTab = 'calendar';
       let activeSettingsCatTab = 'income';
 
+      // 대출·채무 목록 정렬 기준
+      const DEBT_SORT_KEY = 'smart_side_ledger_debt_sort_v1';
+      const DEBT_SORT_MODES = [
+        { id: 'due', label: '납부일순' },
+        { id: 'rate_desc', label: '금리 높은순' },
+        { id: 'rate_asc', label: '금리 낮은순' },
+        { id: 'amount_desc', label: '금액 큰순' },
+        { id: 'amount_asc', label: '금액 작은순' }
+      ];
+      let debtSortMode = 'due';
+
       // 모달 내부 상태
       let currentTxType = 'expense';
       let currentTxCatId = '';
@@ -2244,13 +2663,13 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.categories && Array.isArray(parsed.transactions)) {
-              return parsed;
+              return normalizeState(parsed);
             }
           }
         } catch (err) {
           console.error('데이터 로드 오류:', err);
         }
-        const sample = createSampleState();
+        const sample = normalizeState(createSampleState());
         saveState(sample, false);
         return sample;
       }
@@ -2363,6 +2782,51 @@
           return { text: `D-${diffDays}`, badgeClass: 'badge-amber', isPaidThisMonth: false, diffDays };
         }
         return { text: `D-${diffDays}`, badgeClass: 'badge-blue', isPaidThisMonth: false, diffDays };
+      }
+
+      /* ------------------------------------------------------------------------
+         대출·채무 정렬 로직
+         - due: 납부일 임박순(기본) / rate: 금리 / amount: 남은 원금
+         - 금리 미입력 항목은 방향과 상관없이 항상 뒤로 보낸다.
+         ------------------------------------------------------------------------ */
+      function loadDebtSortMode() {
+        try {
+          const saved = localStorage.getItem(DEBT_SORT_KEY);
+          if (saved && DEBT_SORT_MODES.some(m => m.id === saved)) return saved;
+        } catch (err) { /* 저장소 접근 불가 시 기본값 */ }
+        return 'due';
+      }
+
+      function saveDebtSortMode() {
+        try { localStorage.setItem(DEBT_SORT_KEY, debtSortMode); } catch (err) { /* ignore */ }
+      }
+
+      function sortDebts(list) {
+        const arr = [...list];
+        const rateCmp = (a, b, dir) => {
+          const ra = getDebtRate(a);
+          const rb = getDebtRate(b);
+          if (ra === null && rb === null) return 0;
+          if (ra === null) return 1;
+          if (rb === null) return -1;
+          return dir * (ra - rb);
+        };
+        const amountCmp = (a, b, dir) => dir * ((Number(a.remainingPrincipal) || 0) - (Number(b.remainingPrincipal) || 0));
+        const byName = (a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+
+        switch (debtSortMode) {
+          case 'rate_desc':
+            return arr.sort((a, b) => rateCmp(a, b, -1) || amountCmp(a, b, -1) || byName(a, b));
+          case 'rate_asc':
+            return arr.sort((a, b) => rateCmp(a, b, 1) || amountCmp(a, b, -1) || byName(a, b));
+          case 'amount_desc':
+            return arr.sort((a, b) => amountCmp(a, b, -1) || rateCmp(a, b, -1) || byName(a, b));
+          case 'amount_asc':
+            return arr.sort((a, b) => amountCmp(a, b, 1) || rateCmp(a, b, -1) || byName(a, b));
+          case 'due':
+          default:
+            return arr.sort((a, b) => (getDebtDdayInfo(a).diffDays - getDebtDdayInfo(b).diffDays) || rateCmp(a, b, -1) || byName(a, b));
+        }
       }
 
       /* ========================================================================
@@ -2707,12 +3171,17 @@
         const curMonthKey = toMonthStr(todayObj.getFullYear(), todayObj.getMonth());
         document.getElementById('repayMonthLabel').textContent = `${todayObj.getMonth() + 1}월 기준`;
 
-        // 가용 현금 합계
-        const totalCash = state.accounts.reduce((sum, a) => sum + (Number(a.balance) || 0), 0);
+        // 가용 현금 합계 (신용카드는 빚이므로 가용 현금에서 제외)
+        const cardAccounts = state.accounts.filter(isCreditCard);
+        const cardDueThisTotal = cardAccounts.reduce((sum, a) => sum + getCardDueThis(a), 0);
+        const cardDueNextTotal = cardAccounts.reduce((sum, a) => sum + getCardDueNext(a), 0);
+        const cardDueAll = cardDueThisTotal + cardDueNextTotal;
+
+        const totalCash = state.accounts.reduce((sum, a) => sum + (isCreditCard(a) ? 0 : (Number(a.balance) || 0)), 0);
         document.getElementById('totalAccountsBalance').textContent = formatWon(totalCash);
         document.getElementById('assetCashAvail').textContent = formatWon(totalCash);
 
-        // 이번 달 상환 예정 총액 (미완료 & 이번 달 아직 미납인 대출 기준, 모두 납부됐으면 0원)
+        // 이번 달 상환 예정 총액 (미완료 & 이번 달 아직 미납인 대출 + 이번 달 카드 결제 예정)
         let monthlyDueTotal = 0;
         let totalPrincipal = 0;
 
@@ -2727,17 +3196,29 @@
           }
         });
 
-        document.getElementById('assetMonthlyDue').textContent = formatWon(monthlyDueTotal);
+        const monthlyDueWithCards = monthlyDueTotal + cardDueThisTotal;
+        document.getElementById('assetMonthlyDue').textContent = formatWon(monthlyDueWithCards);
+        const dueBreakdownEl = document.getElementById('assetMonthlyDueBreakdown');
+        if (dueBreakdownEl) {
+          dueBreakdownEl.textContent = `대출 ${formatWon(monthlyDueTotal)} + 카드 ${formatWon(cardDueThisTotal)}`;
+        }
         document.getElementById('totalDebtPrincipal').textContent = formatWon(totalPrincipal);
 
+        // 전체 빚 요약 (대출 잔액 + 카드 결제 예정)
+        document.getElementById('summaryLoanPrincipal').textContent = formatWon(totalPrincipal);
+        document.getElementById('summaryCardThis').textContent = formatWon(cardDueThisTotal);
+        document.getElementById('summaryCardNext').textContent = formatWon(cardDueNextTotal);
+        document.getElementById('summaryCardTotal').textContent = formatWon(cardDueAll);
+        document.getElementById('summaryTotalDebt').textContent = formatWon(totalPrincipal + cardDueAll);
+
         // 비교 프로그레스 바 & 여유분/부족분
-        const diff = totalCash - monthlyDueTotal;
+        const diff = totalCash - monthlyDueWithCards;
         const barEl = document.getElementById('assetCompareBar');
         const statusEl = document.getElementById('assetCompareStatus');
 
         let pct = 100;
-        if (monthlyDueTotal > 0) {
-          pct = Math.min(100, Math.max(0, Math.round((totalCash / monthlyDueTotal) * 100)));
+        if (monthlyDueWithCards > 0) {
+          pct = Math.min(100, Math.max(0, Math.round((totalCash / monthlyDueWithCards) * 100)));
         }
         barEl.style.width = `${pct}%`;
         barEl.style.background = diff >= 0 ? '#34D399' : '#F87171';
@@ -2759,7 +3240,9 @@
         if (state.accounts.length === 0) {
           accContainer.innerHTML = `<div class="empty-state">등록된 계좌가 없습니다. [+ 계좌 추가]를 눌러 등록하세요.</div>`;
         } else {
-          accContainer.innerHTML = state.accounts.map(acc => `
+          accContainer.innerHTML = state.accounts.map(acc => {
+            if (isCreditCard(acc)) return buildCreditCardItemHtml(acc);
+            return `
             <div class="account-item" data-accid="${acc.id}">
               <div>
                 <div style="font-weight:800; color:var(--navy); font-size:14px;">
@@ -2771,18 +3254,27 @@
                 ${formatWon(acc.balance)}
               </div>
             </div>
-          `).join('');
+          `;
+          }).join('');
         }
 
-        // 대출·채무 목록 렌더링 (임박한 납부일 순 정렬)
+        // 대출·채무 목록 렌더링 (선택한 정렬 기준 적용)
         const debtContainer = document.getElementById('debtListContainer');
+        const sortBarEl = document.getElementById('debtSortBar');
+        if (sortBarEl) {
+          sortBarEl.innerHTML = state.debts.length === 0 ? '' : DEBT_SORT_MODES.map(m =>
+            `<button type="button" class="debt-sort-chip ${m.id === debtSortMode ? 'active' : ''}" data-debtsort="${m.id}" aria-pressed="${m.id === debtSortMode}">${m.label}</button>`
+          ).join('');
+        }
         if (state.debts.length === 0) {
           debtContainer.innerHTML = `<div class="empty-state">등록된 대출·채무가 없습니다.</div>`;
         } else {
-          const sortedDebts = [...state.debts].sort((a, b) => getDebtDdayInfo(a).diffDays - getDebtDdayInfo(b).diffDays);
+          const sortedDebts = sortDebts(state.debts);
           debtContainer.innerHTML = sortedDebts.map(debt => {
             const dday = getDebtDdayInfo(debt);
             const isDone = debt.status === '완료' || Number(debt.remainingPrincipal) <= 0;
+            const rate = getDebtRate(debt);
+            const graceText = formatGracePeriod(debt.gracePeriod);
             const statusBadge = debt.status === '연체주의'
               ? `<span class="badge badge-red">연체주의</span>`
               : debt.status === '완료'
@@ -2800,6 +3292,12 @@
                     ${statusBadge}
                     <span class="badge ${dday.badgeClass}">${dday.text}</span>
                   </div>
+                </div>
+                <div class="debt-tags">
+                  ${rate !== null
+                    ? `<span class="badge badge-navy">연 ${formatRate(rate)}%</span>`
+                    : `<span class="badge badge-slate">금리 미입력</span>`}
+                  ${graceText ? `<span class="badge badge-amber">${escapeHtml(graceText)}</span>` : ''}
                 </div>
                 <div class="debt-grid">
                   <div>
@@ -2824,6 +3322,70 @@
             `;
           }).join('');
         }
+      }
+
+      // 신용카드 한도·결제 예정 카드 UI
+      function buildCreditCardItemHtml(acc) {
+        const limit = getCardLimit(acc);
+        const dueThis = getCardDueThis(acc);
+        const dueNext = getCardDueNext(acc);
+        const used = dueThis + dueNext;
+        const dday = getCardDdayInfo(acc);
+        const paymentDay = toDayOrNull(acc.paymentDay);
+
+        let remainText;
+        let pct = 0;
+        let barColor = 'var(--mint)';
+        if (limit === null) {
+          remainText = '한도 미설정';
+          barColor = 'var(--transfer)';
+        } else if (limit > 0) {
+          pct = Math.min(100, Math.round((used / limit) * 100));
+          const remain = limit - used;
+          remainText = remain >= 0 ? formatWon(remain) : `초과 ${formatWon(-remain)}`;
+          barColor = remain < 0 ? 'var(--expense)' : (pct >= 80 ? '#F59E0B' : 'var(--mint)');
+        } else {
+          remainText = used > 0 ? `초과 ${formatWon(used)}` : formatWon(0);
+          pct = used > 0 ? 100 : 0;
+          barColor = used > 0 ? 'var(--expense)' : 'var(--transfer)';
+        }
+
+        return `
+          <div class="credit-card-item" data-accid="${acc.id}">
+            <div class="credit-top">
+              <div>
+                <div class="credit-name">${escapeHtml(acc.name)}</div>
+                <div class="credit-sub">신용카드 · ${paymentDay ? `매월 ${paymentDay}일 결제` : '결제일 미설정'}</div>
+              </div>
+              <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
+                <span class="badge badge-navy">총 한도 ${limit === null ? '미설정' : formatWon(limit)}</span>
+                <span class="badge ${dday.badgeClass}">${dday.text}</span>
+              </div>
+            </div>
+            <div class="credit-limit-row">
+              <span class="credit-limit-label">한도 사용률 ${pct}%</span>
+              <span class="credit-limit-val">남은 한도 ${remainText}</span>
+            </div>
+            <div class="credit-bar-track">
+              <div class="credit-bar-fill" style="width:${pct}%; background:${barColor};"></div>
+            </div>
+            <div class="credit-metrics">
+              <div>
+                <div class="credit-metric-label">이번 달 결제</div>
+                <div class="credit-metric-val num text-expense">${formatWon(dueThis)}</div>
+              </div>
+              <div>
+                <div class="credit-metric-label">다음 달 결제</div>
+                <div class="credit-metric-val num">${formatWon(dueNext)}</div>
+              </div>
+              <div>
+                <div class="credit-metric-label">결제 예정 합계</div>
+                <div class="credit-metric-val num">${formatWon(used)}</div>
+              </div>
+            </div>
+            ${acc.memo ? `<div class="credit-memo">📌 ${escapeHtml(acc.memo)}</div>` : ''}
+          </div>
+        `;
       }
 
       /* ------------------------------------------------------------------------
@@ -2916,7 +3478,12 @@
 
       function populateTxSelects(editTx = null) {
         const accOptions = state.accounts.length
-          ? state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)} (${formatWon(a.balance)})</option>`).join('')
+          ? state.accounts.map(a => {
+              const tail = isCreditCard(a)
+                ? `한도 ${getCardLimit(a) === null ? '미설정' : formatWon(getCardLimit(a))}`
+                : formatWon(a.balance);
+              return `<option value="${a.id}">${escapeHtml(a.name)} (${tail})</option>`;
+            }).join('')
           : `<option value="">계좌 없음</option>`;
 
         const fromSel = document.getElementById('txAccount');
@@ -3016,16 +3583,69 @@
       function openAccountModal(editAcc = null) {
         document.getElementById('accountForm').reset();
         document.getElementById('accId').value = editAcc ? editAcc.id : '';
-        document.getElementById('accountModalTitle').textContent = editAcc ? '계좌 수정' : '계좌 추가';
+        document.getElementById('accountModalTitle').textContent = editAcc ? '계좌 / 카드 수정' : '계좌 / 카드 추가';
         document.getElementById('accDeleteBtn').classList.toggle('hidden', !editAcc);
 
-        if (editAcc) {
-          document.getElementById('accName').value = editAcc.name;
-          document.getElementById('accType').value = editAcc.type;
-          document.getElementById('accBalance').value = formatComma(editAcc.balance);
-          document.getElementById('accMemo').value = editAcc.memo || '';
+        const acc = editAcc ? normalizeAccount(editAcc) : null;
+        if (acc) {
+          document.getElementById('accName').value = acc.name || '';
+          document.getElementById('accType').value = acc.type || '체크카드';
+          document.getElementById('accBalance').value = formatComma(acc.balance);
+          document.getElementById('accMemo').value = acc.memo || '';
+          document.getElementById('accCreditLimit').value = acc.creditLimit === null || acc.creditLimit === undefined ? '' : formatComma(acc.creditLimit);
+          document.getElementById('accPaymentDay').value = acc.paymentDay === null || acc.paymentDay === undefined ? '' : acc.paymentDay;
+          document.getElementById('accDueThisMonth').value = formatComma(acc.dueThisMonth || 0);
+          document.getElementById('accDueNextMonth').value = formatComma(acc.dueNextMonth || 0);
+        } else {
+          document.getElementById('accCreditLimit').value = '';
+          document.getElementById('accPaymentDay').value = '';
+          document.getElementById('accDueThisMonth').value = '';
+          document.getElementById('accDueNextMonth').value = '';
         }
+
+        // 이번 달 이 카드 지출 합계 바로 채우기 (수정 중일 때만)
+        const sumBtn = document.getElementById('accCardSumBtn');
+        const cardMode = document.getElementById('accType').value === '신용카드';
+        if (acc && cardMode) {
+          const spend = getCardMonthSpend(acc.id);
+          document.getElementById('accCardSumLabel').textContent = `이번 달 이 카드 지출 ${formatWon(spend)} 불러오기`;
+          sumBtn.classList.remove('hidden');
+          sumBtn.dataset.accid = acc.id;
+        } else {
+          sumBtn.classList.add('hidden');
+          sumBtn.dataset.accid = '';
+        }
+
+        updateAccountTypeUI();
         openModal('accountModal');
+      }
+
+      // 유형에 따른 잔액/카드 입력 전환
+      function updateAccountTypeUI() {
+        const isCredit = document.getElementById('accType').value === '신용카드';
+        document.getElementById('accCardFields').classList.toggle('hidden', !isCredit);
+        document.getElementById('accBalanceGroup').classList.toggle('hidden', isCredit);
+        document.getElementById('accBalanceHint').classList.toggle('hidden', isCredit);
+        if (isCredit) {
+          updateAccCardHint();
+        }
+      }
+
+      // 카드 한도·결제 예정액 미리보기
+      function updateAccCardHint() {
+        const hint = document.getElementById('accCardHint');
+        if (!hint) return;
+        const limit = toMoneyOrNull(document.getElementById('accCreditLimit').value);
+        const used = Math.max(0, parseNum(document.getElementById('accDueThisMonth').value)) +
+          Math.max(0, parseNum(document.getElementById('accDueNextMonth').value));
+        if (limit === null) {
+          hint.textContent = `한도를 비워두면 '한도 미설정'으로 표시됩니다. · 결제 예정 합계 ${formatWon(used)}`;
+          return;
+        }
+        const remain = limit - used;
+        hint.textContent = remain >= 0
+          ? `남은 한도 ${formatWon(remain)} (사용 ${formatWon(used)} / 총 한도 ${formatWon(limit)})`
+          : `한도 초과 ${formatWon(-remain)} (사용 ${formatWon(used)} / 총 한도 ${formatWon(limit)})`;
       }
 
       // 대출 모달 열기
@@ -3036,17 +3656,40 @@
         document.getElementById('debtDeleteBtn').classList.toggle('hidden', !editDebt);
 
         if (editDebt) {
-          document.getElementById('debtName').value = editDebt.name;
-          document.getElementById('debtType').value = editDebt.type;
-          document.getElementById('debtStatus').value = editDebt.status;
-          document.getElementById('debtPrincipal').value = formatComma(editDebt.remainingPrincipal);
-          document.getElementById('debtMonthly').value = formatComma(editDebt.monthlyPayment);
-          document.getElementById('debtDueDay').value = editDebt.dueDay;
-          document.getElementById('debtRateMemo').value = editDebt.rateMemo || '';
+          const debt = normalizeDebt(editDebt);
+          document.getElementById('debtName').value = debt.name || '';
+          document.getElementById('debtType').value = debt.type;
+          document.getElementById('debtStatus').value = debt.status;
+          document.getElementById('debtPrincipal').value = formatComma(debt.remainingPrincipal);
+          document.getElementById('debtMonthly').value = formatComma(debt.monthlyPayment);
+          document.getElementById('debtDueDay').value = debt.dueDay;
+          document.getElementById('debtRate').value = debt.rate === null ? '' : String(Math.round(Number(debt.rate) * 100) / 100);
+          document.getElementById('debtMemo').value = debt.rateMemo || '';
+          document.getElementById('debtGrace').value = debt.gracePeriod || '';
         } else {
           document.getElementById('debtDueDay').value = 25;
+          document.getElementById('debtPrincipal').value = '';
+          document.getElementById('debtMonthly').value = '';
+          document.getElementById('debtRate').value = '';
+          document.getElementById('debtMemo').value = '';
+          document.getElementById('debtGrace').value = '';
         }
+        updateDebtFieldHint();
         openModal('debtModal');
+      }
+
+      // 금리·거치기간 입력 미리보기 문구
+      function updateDebtFieldHint() {
+        const hint = document.getElementById('debtFieldHint');
+        if (!hint) return;
+        const rateRaw = (document.getElementById('debtRate').value || '').trim();
+        const grace = formatGracePeriod(document.getElementById('debtGrace').value);
+        const parts = [];
+        if (rateRaw !== '' && isFinite(Number(rateRaw))) parts.push(`<strong>연 ${formatRate(Number(rateRaw))}%</strong>`);
+        if (grace) parts.push(`<strong>${escapeHtml(grace)}</strong>`);
+        hint.innerHTML = parts.length
+          ? `저장하면 ${parts.join(' · ')} 로 목록에 표시됩니다.`
+          : `숫자만 넣으면 <strong>연 5.8%</strong> · <strong>거치 6개월</strong>처럼 자동 표시됩니다. 거치기간은 <strong>2027-06</strong> 같은 날짜 형식도 됩니다.`;
       }
 
       // 이번 달 상환 완료 모달 열기
@@ -3265,16 +3908,26 @@
           });
         });
 
-        // 숫자 입력창 자동 콤마 포맷
-        ['txAmount', 'resellBuy', 'resellSell', 'accBalance', 'debtPrincipal', 'debtMonthly', 'repayAmount'].forEach(id => {
+        // 숫자 입력창 자동 콤마 포맷 (0도 지워지지 않게 유지)
+        ['txAmount', 'resellBuy', 'resellSell', 'accBalance', 'debtPrincipal', 'debtMonthly', 'repayAmount', 'accCreditLimit', 'accDueThisMonth', 'accDueNextMonth'].forEach(id => {
           const input = document.getElementById(id);
           input.addEventListener('input', () => {
-            const val = parseNum(input.value);
-            input.value = val ? formatComma(val) : '';
+            const raw = input.value;
+            const cleaned = raw.replace(/[^0-9-]/g, '');
+            if (cleaned === '' || cleaned === '-') {
+              if (raw !== '') input.value = '';
+            } else {
+              input.value = formatComma(parseNum(cleaned));
+            }
             if (id === 'resellBuy' || id === 'resellSell') {
               updateResellCalc(false);
             }
           });
+        });
+
+        // 금리·거치기간 입력 미리보기
+        ['debtRate', 'debtGrace'].forEach(id => {
+          document.getElementById(id).addEventListener('input', updateDebtFieldHint);
         });
 
         // 빠른 금액 버튼
@@ -3403,29 +4056,73 @@
         // 계좌 추가/수정/삭제
         document.getElementById('addAccountBtn').addEventListener('click', () => openAccountModal(null));
         document.getElementById('accountListContainer').addEventListener('click', (e) => {
-          const item = e.target.closest('.account-item[data-accid]');
+          const item = e.target.closest('[data-accid]');
           if (!item) return;
           const acc = state.accounts.find(a => a.id === item.dataset.accid);
           if (acc) openAccountModal(acc);
         });
 
+        // 신용카드 입력 전환 및 미리보기
+        document.getElementById('accType').addEventListener('change', () => {
+          updateAccountTypeUI();
+          const sumBtn = document.getElementById('accCardSumBtn');
+          const accId = document.getElementById('accId').value;
+          if (document.getElementById('accType').value === '신용카드' && accId) {
+            const spend = getCardMonthSpend(accId);
+            document.getElementById('accCardSumLabel').textContent = `이번 달 이 카드 지출 ${formatWon(spend)} 불러오기`;
+            sumBtn.dataset.accid = accId;
+            sumBtn.classList.remove('hidden');
+          } else {
+            sumBtn.classList.add('hidden');
+            sumBtn.dataset.accid = '';
+          }
+        });
+        ['accCreditLimit', 'accDueThisMonth', 'accDueNextMonth'].forEach(id => {
+          document.getElementById(id).addEventListener('input', updateAccCardHint);
+        });
+        document.getElementById('accCardSumBtn').addEventListener('click', () => {
+          const accId = document.getElementById('accCardSumBtn').dataset.accid || document.getElementById('accId').value;
+          const spend = getCardMonthSpend(accId);
+          document.getElementById('accDueThisMonth').value = formatComma(spend);
+          updateAccCardHint();
+          showToast(`이번 달 이 카드 지출 ${formatWon(spend)}을 이번 달 결제 예정액에 넣었습니다.`);
+        });
+
         document.getElementById('accountForm').addEventListener('submit', (e) => {
           e.preventDefault();
           const editId = document.getElementById('accId').value;
+          const type = document.getElementById('accType').value;
+          const name = document.getElementById('accName').value.trim();
+          if (!name) {
+            showToast('계좌 / 카드명을 입력해 주세요.');
+            return;
+          }
           const accData = {
             id: editId || makeId('acc'),
-            name: document.getElementById('accName').value.trim(),
-            type: document.getElementById('accType').value,
-            balance: parseNum(document.getElementById('accBalance').value),
+            name,
+            type,
+            balance: type === '신용카드' ? 0 : parseNum(document.getElementById('accBalance').value),
             memo: document.getElementById('accMemo').value.trim()
           };
+          if (type === '신용카드') {
+            accData.creditLimit = toMoneyOrNull(document.getElementById('accCreditLimit').value);
+            accData.paymentDay = toDayOrNull(document.getElementById('accPaymentDay').value);
+            accData.dueThisMonth = Math.max(0, parseNum(document.getElementById('accDueThisMonth').value));
+            accData.dueNextMonth = Math.max(0, parseNum(document.getElementById('accDueNextMonth').value));
+          } else if (editId) {
+            // 신용카드 → 일반 계좌로 바뀌면 카드 전용 필드 제거
+            delete accData.creditLimit;
+            delete accData.paymentDay;
+            delete accData.dueThisMonth;
+            delete accData.dueNextMonth;
+          }
           if (editId) {
             const idx = state.accounts.findIndex(a => a.id === editId);
             if (idx !== -1) state.accounts[idx] = accData;
           } else {
             state.accounts.push(accData);
           }
-          saveState(state, true, '계좌 정보가 저장되었습니다.');
+          saveState(state, true, type === '신용카드' ? '카드 정보가 저장되었습니다.' : '계좌 정보가 저장되었습니다.');
           closeModal('accountModal');
           renderAll();
         });
@@ -3440,6 +4137,15 @@
 
         // 대출 추가/수정/삭제 & 이번 달 상환 완료
         document.getElementById('addDebtBtn').addEventListener('click', () => openDebtModal(null));
+        document.getElementById('debtSortBar').addEventListener('click', (e) => {
+          const chip = e.target.closest('[data-debtsort]');
+          if (!chip) return;
+          const next = chip.dataset.debtsort;
+          if (!DEBT_SORT_MODES.some(m => m.id === next) || next === debtSortMode) return;
+          debtSortMode = next;
+          saveDebtSortMode();
+          renderAssetsTab();
+        });
         document.getElementById('debtListContainer').addEventListener('click', (e) => {
           const repayBtn = e.target.closest('[data-repayid]');
           if (repayBtn) {
@@ -3457,17 +4163,27 @@
           e.preventDefault();
           const editId = document.getElementById('debtId').value;
           const existing = editId ? state.debts.find(d => d.id === editId) : null;
-          const principal = parseNum(document.getElementById('debtPrincipal').value);
+          const name = document.getElementById('debtName').value.trim();
+          if (!name) {
+            showToast('채무명을 입력해 주세요.');
+            return;
+          }
+          const principal = Math.max(0, parseNum(document.getElementById('debtPrincipal').value));
+          const rateRaw = (document.getElementById('debtRate').value || '').trim();
+          const rateNum = rateRaw === '' ? null : Number(rateRaw);
+          const rate = (rateNum === null || !isFinite(rateNum)) ? null : Math.max(0, Math.round(rateNum * 100) / 100);
           const status = principal <= 0 ? '완료' : document.getElementById('debtStatus').value;
 
           const debtData = {
             id: editId || makeId('debt'),
-            name: document.getElementById('debtName').value.trim(),
+            name,
             type: document.getElementById('debtType').value,
             remainingPrincipal: principal,
-            monthlyPayment: parseNum(document.getElementById('debtMonthly').value),
+            monthlyPayment: Math.max(0, parseNum(document.getElementById('debtMonthly').value)),
             dueDay: Math.max(1, Math.min(31, Number(document.getElementById('debtDueDay').value) || 1)),
-            rateMemo: document.getElementById('debtRateMemo').value.trim(),
+            rate,
+            rateMemo: document.getElementById('debtMemo').value.trim(),
+            gracePeriod: document.getElementById('debtGrace').value.trim(),
             status,
             paidMonths: existing ? (existing.paidMonths || []) : []
           };
@@ -3551,7 +4267,7 @@
               if (!imported || !imported.categories || !Array.isArray(imported.transactions)) {
                 throw new Error('올바른 백업 형식이 아닙니다.');
               }
-              state = imported;
+              state = normalizeState(imported);
               saveState(state, true, '백업 파일이 성공적으로 복원되었습니다.');
               renderAll();
             } catch (err) {
@@ -3646,7 +4362,7 @@
                 label: '샘플 데이터 불러오기',
                 className: 'btn-primary',
                 onClick: () => {
-                  state = createSampleState();
+                  state = normalizeState(createSampleState());
                   viewYear = todayObj.getFullYear();
                   viewMonth = todayObj.getMonth();
                   selectedDate = toDateStr(todayObj);
@@ -3663,6 +4379,7 @@
       // 앱 시작
       function init() {
         state = loadState();
+        debtSortMode = loadDebtSortMode();
         bindEvents();
         renderAll();
       }
