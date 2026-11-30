@@ -923,6 +923,95 @@
       border-color: var(--navy);
     }
 
+    .section-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex: 0 0 auto;
+    }
+
+    .section-action-btn.order-toggle.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .order-edit-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg-app);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: -2px 0 10px;
+      line-height: 1.4;
+    }
+
+    /* 목록 순서 직접 편집 모드: ▲▼ 이동 버튼 */
+    .order-item-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .order-item-wrap:last-child { margin-bottom: 0; }
+
+    .order-item-wrap > *:not(.order-move-btns) {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .order-item-wrap .account-item,
+    .order-item-wrap .credit-card-item,
+    .order-item-wrap .debt-card { margin-bottom: 0; }
+
+    .order-move-btns {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
+
+    .order-move-btn {
+      width: 34px;
+      height: 28px;
+      padding: 0;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .order-move-btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .order-move-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border-color: var(--border-light);
+    }
+
     .account-item {
       display: flex;
       align-items: center;
@@ -1773,7 +1862,13 @@
               <div class="card-title">🏦 보유 현금 · 계좌 · 카드</div>
               <div class="card-sub">가용 자금 총합 <strong class="num text-navy" id="totalAccountsBalance">0원</strong></div>
             </div>
-            <button type="button" class="section-action-btn" id="addAccountBtn">+ 계좌 추가</button>
+            <div class="section-header-actions">
+              <button type="button" class="section-action-btn order-toggle" id="accountOrderBtn" aria-pressed="false" title="목록 순서 직접 바꾸기">순서</button>
+              <button type="button" class="section-action-btn" id="addAccountBtn">+ 계좌 추가</button>
+            </div>
+          </div>
+          <div class="order-edit-hint hidden" id="accountOrderHint">
+            <span>↕</span><span>▲▼ 버튼으로 한 칸씩 옮기면 순서가 바로 저장됩니다.</span>
           </div>
           <div id="accountListContainer"></div>
         </div>
@@ -1785,7 +1880,10 @@
               <div class="card-title">📉 대출 · 채무 목록</div>
               <div class="card-sub">대출 잔액 합계 <strong class="num text-expense" id="totalDebtPrincipal">0원</strong></div>
             </div>
-            <button type="button" class="section-action-btn" id="addDebtBtn">+ 채무 등록</button>
+            <div class="section-header-actions">
+              <button type="button" class="section-action-btn order-toggle" id="debtOrderBtn" aria-pressed="false" title="목록 순서 직접 바꾸기">순서</button>
+              <button type="button" class="section-action-btn" id="addDebtBtn">+ 채무 등록</button>
+            </div>
           </div>
           <div class="debt-summary">
             <div class="debt-summary-row">
@@ -1800,6 +1898,9 @@
               <span>전체 총 부채 (대출 + 카드)</span>
               <span class="num" id="summaryTotalDebt">0원</span>
             </div>
+          </div>
+          <div class="order-edit-hint hidden" id="debtOrderHint">
+            <span>↕</span><span>▲▼ 버튼으로 순서를 바꾸면 바로 저장됩니다. 다른 정렬로 봐도 '내 순서'를 누르면 그대로 돌아옵니다.</span>
           </div>
           <div class="debt-sort-bar" id="debtSortBar"></div>
           <div id="debtListContainer"></div>
@@ -2644,6 +2745,7 @@
       // 대출·채무 목록 정렬 기준
       const DEBT_SORT_KEY = 'smart_side_ledger_debt_sort_v1';
       const DEBT_SORT_MODES = [
+        { id: 'order', label: '내 순서' },
         { id: 'due', label: '납부일순' },
         { id: 'rate_desc', label: '금리 높은순' },
         { id: 'rate_asc', label: '금리 낮은순' },
@@ -2651,6 +2753,10 @@
         { id: 'amount_asc', label: '금액 작은순' }
       ];
       let debtSortMode = 'due';
+
+      // 목록 순서 직접 편집 모드 (계좌·카드 / 대출·채무)
+      let accountEditMode = false;
+      let debtEditMode = false;
 
       // 모달 내부 상태
       let currentTxType = 'expense';
@@ -2788,6 +2894,7 @@
       /* ------------------------------------------------------------------------
          대출·채무 정렬 로직
          - due: 납부일 임박순(기본) / rate: 금리 / amount: 남은 원금
+         - order: 사용자가 직접 정한 순서(state.debts 배열 순서 그대로)
          - 금리 미입력 항목은 방향과 상관없이 항상 뒤로 보낸다.
          ------------------------------------------------------------------------ */
       function loadDebtSortMode() {
@@ -2816,6 +2923,8 @@
         const byName = (a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko');
 
         switch (debtSortMode) {
+          case 'order':
+            return arr;
           case 'rate_desc':
             return arr.sort((a, b) => rateCmp(a, b, -1) || amountCmp(a, b, -1) || byName(a, b));
           case 'rate_asc':
@@ -2828,6 +2937,30 @@
           default:
             return arr.sort((a, b) => (getDebtDdayInfo(a).diffDays - getDebtDdayInfo(b).diffDays) || rateCmp(a, b, -1) || byName(a, b));
         }
+      }
+
+      /* ------------------------------------------------------------------------
+         목록 순서 직접 편집
+         - state 배열의 순서 자체가 사용자가 저장한 순서다. 그래서 따로 순서
+           필드를 두지 않아도 되고, 기존에 입력해둔 데이터도 그대로 호환된다.
+         - 한 칸 이동할 때마다 localStorage에 바로 저장한다.
+         ------------------------------------------------------------------------ */
+      function moveItemInList(list, id, dir) {
+        const idx = list.findIndex(item => item.id === id);
+        const next = idx + dir;
+        if (idx === -1 || next < 0 || next >= list.length) return false;
+        const moved = list.splice(idx, 1)[0];
+        list.splice(next, 0, moved);
+        return true;
+      }
+
+      function buildOrderMoveButtons(attr, id, idx, total) {
+        return `
+          <div class="order-move-btns">
+            <button type="button" class="order-move-btn" ${attr}="up" data-moveid="${id}" ${idx <= 0 ? 'disabled' : ''} aria-label="위로 한 칸 이동">▲</button>
+            <button type="button" class="order-move-btn" ${attr}="down" data-moveid="${id}" ${idx >= total - 1 ? 'disabled' : ''} aria-label="아래로 한 칸 이동">▼</button>
+          </div>
+        `;
       }
 
       /* ========================================================================
@@ -3236,32 +3369,38 @@
           `;
         }
 
-        // 계좌 목록 렌더링
+        // 계좌 목록 렌더링 (state.accounts 배열 순서 = 사용자가 저장한 순서)
         const accContainer = document.getElementById('accountListContainer');
+        const accOrderBtn = document.getElementById('accountOrderBtn');
+        const accOrderHint = document.getElementById('accountOrderHint');
+        if (accOrderBtn) {
+          accOrderBtn.classList.toggle('active', accountEditMode);
+          accOrderBtn.textContent = accountEditMode ? '완료' : '순서';
+          accOrderBtn.setAttribute('aria-pressed', String(accountEditMode));
+        }
+        if (accOrderHint) accOrderHint.classList.toggle('hidden', !accountEditMode);
+
         if (state.accounts.length === 0) {
           accContainer.innerHTML = `<div class="empty-state">등록된 계좌가 없습니다. [+ 계좌 추가]를 눌러 등록하세요.</div>`;
         } else {
-          accContainer.innerHTML = state.accounts.map(acc => {
-            if (isCreditCard(acc)) return buildCreditCardItemHtml(acc);
-            return `
-            <div class="account-item" data-accid="${acc.id}">
-              <div>
-                <div style="font-weight:800; color:var(--navy); font-size:14px;">
-                  ${escapeHtml(acc.name)} <span class="badge badge-slate" style="margin-left:4px;">${escapeHtml(acc.type)}</span>
-                </div>
-                ${acc.memo ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${escapeHtml(acc.memo)}</div>` : ''}
-              </div>
-              <div class="num" style="font-size:15px; font-weight:800; color:${acc.balance >= 0 ? 'var(--navy)' : 'var(--expense)'};">
-                ${formatWon(acc.balance)}
-              </div>
-            </div>
-          `;
+          accContainer.innerHTML = state.accounts.map((acc, idx) => {
+            const body = isCreditCard(acc) ? buildCreditCardItemHtml(acc) : buildCashAccountItemHtml(acc);
+            if (!accountEditMode) return body;
+            return `<div class="order-item-wrap">${buildOrderMoveButtons('data-moveacc', acc.id, idx, state.accounts.length)}${body}</div>`;
           }).join('');
         }
 
         // 대출·채무 목록 렌더링 (선택한 정렬 기준 적용)
         const debtContainer = document.getElementById('debtListContainer');
         const sortBarEl = document.getElementById('debtSortBar');
+        const debtOrderBtn = document.getElementById('debtOrderBtn');
+        const debtOrderHint = document.getElementById('debtOrderHint');
+        if (debtOrderBtn) {
+          debtOrderBtn.classList.toggle('active', debtEditMode);
+          debtOrderBtn.textContent = debtEditMode ? '완료' : '순서';
+          debtOrderBtn.setAttribute('aria-pressed', String(debtEditMode));
+        }
+        if (debtOrderHint) debtOrderHint.classList.toggle('hidden', !debtEditMode);
         if (sortBarEl) {
           sortBarEl.innerHTML = state.debts.length === 0 ? '' : DEBT_SORT_MODES.map(m =>
             `<button type="button" class="debt-sort-chip ${m.id === debtSortMode ? 'active' : ''}" data-debtsort="${m.id}" aria-pressed="${m.id === debtSortMode}">${m.label}</button>`
@@ -3271,7 +3410,7 @@
           debtContainer.innerHTML = `<div class="empty-state">등록된 대출·채무가 없습니다.</div>`;
         } else {
           const sortedDebts = sortDebts(state.debts);
-          debtContainer.innerHTML = sortedDebts.map(debt => {
+          debtContainer.innerHTML = sortedDebts.map((debt, idx) => {
             const dday = getDebtDdayInfo(debt);
             const isDone = debt.status === '완료' || Number(debt.remainingPrincipal) <= 0;
             const rate = getDebtRate(debt);
@@ -3282,7 +3421,7 @@
                 ? `<span class="badge badge-slate">완료</span>`
                 : `<span class="badge badge-blue">정상</span>`;
 
-            return `
+            const cardHtml = `
               <div class="debt-card ${isDone ? 'is-done' : ''}">
                 <div class="debt-top">
                   <div>
@@ -3311,6 +3450,7 @@
                   </div>
                 </div>
                 ${debt.rateMemo ? `<div class="debt-memo">📌 ${escapeHtml(debt.rateMemo)}</div>` : ''}
+                ${debtEditMode ? '' : `
                 <div class="debt-actions">
                   ${!isDone ? (
                     dday.isPaidThisMonth
@@ -3319,10 +3459,31 @@
                   ) : ''}
                   <button type="button" class="btn-edit-sm" data-editdebt="${debt.id}">수정</button>
                 </div>
+                `}
               </div>
             `;
+            return debtEditMode
+              ? `<div class="order-item-wrap">${buildOrderMoveButtons('data-movedebt', debt.id, idx, sortedDebts.length)}${cardHtml}</div>`
+              : cardHtml;
           }).join('');
         }
+      }
+
+      // 일반 계좌·현금·체크카드 항목 UI
+      function buildCashAccountItemHtml(acc) {
+        return `
+            <div class="account-item" data-accid="${acc.id}">
+              <div style="flex:1 1 auto; min-width:0;">
+                <div style="font-weight:800; color:var(--navy); font-size:14px;">
+                  ${escapeHtml(acc.name)} <span class="badge badge-slate" style="margin-left:4px;">${escapeHtml(acc.type)}</span>
+                </div>
+                ${acc.memo ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${escapeHtml(acc.memo)}</div>` : ''}
+              </div>
+              <div class="num" style="font-size:15px; font-weight:800; white-space:nowrap; margin-left:8px; color:${acc.balance >= 0 ? 'var(--navy)' : 'var(--expense)'};">
+                ${formatWon(acc.balance)}
+              </div>
+            </div>
+          `;
       }
 
       // 신용카드 한도·결제 예정 카드 UI
@@ -4062,7 +4223,40 @@
 
         // 계좌 추가/수정/삭제
         document.getElementById('addAccountBtn').addEventListener('click', () => openAccountModal(null));
+
+        // 계좌·카드 목록 순서 직접 편집 토글
+        document.getElementById('accountOrderBtn').addEventListener('click', () => {
+          accountEditMode = !accountEditMode;
+          if (accountEditMode) debtEditMode = false;
+          renderAssetsTab();
+        });
+
+        // 대출·채무 목록 순서 직접 편집 토글 (누르면 '내 순서' 정렬로 전환)
+        document.getElementById('debtOrderBtn').addEventListener('click', () => {
+          debtEditMode = !debtEditMode;
+          if (debtEditMode) {
+            accountEditMode = false;
+            if (debtSortMode !== 'order') {
+              debtSortMode = 'order';
+              saveDebtSortMode();
+            }
+          }
+          renderAssetsTab();
+        });
+
         document.getElementById('accountListContainer').addEventListener('click', (e) => {
+          const moveBtn = e.target.closest('[data-moveacc]');
+          if (moveBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const dir = moveBtn.dataset.moveacc === 'up' ? -1 : 1;
+            if (moveItemInList(state.accounts, moveBtn.dataset.moveid, dir)) {
+              saveState(state, true, '순서를 저장했습니다.');
+              renderAssetsTab();
+            }
+            return;
+          }
+          if (accountEditMode) return; // 순서 편집 중에는 카드 본문을 눌러도 수정창을 열지 않는다
           const item = e.target.closest('[data-accid]');
           if (!item) return;
           const acc = state.accounts.find(a => a.id === item.dataset.accid);
@@ -4150,10 +4344,23 @@
           const next = chip.dataset.debtsort;
           if (!DEBT_SORT_MODES.some(m => m.id === next) || next === debtSortMode) return;
           debtSortMode = next;
+          if (next !== 'order' && debtEditMode) debtEditMode = false;
           saveDebtSortMode();
           renderAssetsTab();
         });
         document.getElementById('debtListContainer').addEventListener('click', (e) => {
+          const moveBtn = e.target.closest('[data-movedebt]');
+          if (moveBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const dir = moveBtn.dataset.movedebt === 'up' ? -1 : 1;
+            if (moveItemInList(state.debts, moveBtn.dataset.moveid, dir)) {
+              saveState(state, true, '순서를 저장했습니다.');
+              renderAssetsTab();
+            }
+            return;
+          }
+          if (debtEditMode) return; // 순서 편집 중에는 상환·수정 버튼을 숨김
           const repayBtn = e.target.closest('[data-repayid]');
           if (repayBtn) {
             openRepayModal(repayBtn.dataset.repayid);
